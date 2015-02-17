@@ -19,4 +19,16 @@ On one hand, the data exchanged between the various SensApp services themselves 
 Sensor Markup Language (SenML) was designed by the IETF so that processors with very limited capabilities could easily encode a sensor measurement into the media type, while at the same time a server parsing the data could relatively efficiently collect a large number of sensor measurements. 
 
 # User Guide
+### Registering sensors:
+In order to register a sensor, users need to send a HTTP POST request with a JSON body as follows:
+    {
+      "id": "Bike1/gps_alt", "descr": "GPS altitude of the bike",
+      "schema": { "backend": "raw", "template": "Numerical" }
+    }
+
+Existing templates are:
+* Numerical
+* Boolean
+* String
+* Summed
 
