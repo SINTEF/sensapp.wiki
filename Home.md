@@ -95,3 +95,15 @@ With a JSON body structured as follows:
 * u: unit
 * v: value
 
+### Retrieving sensor’s data
+In order to retrieve a sensor data, users need send to the server a HTTP GET request to an URL formatted as below:
+* http://SERVER_URL/sensapp/registry/sensors/device_name
+
+Follow the “dataset” link to access to the resource that contains the data:
+* http://SERVER_URL/sensapp/databases/raw/data/device_name
+
+Limit the retrieved data to only the 10 last measures:
+* http://SERVER_URL/sensapp/databases/raw/data/device_name?limit=10
+
+Limit the retrieved data with a time slot:
+* http://SERVER_URL/sensapp/databases/raw/data/device_name?from=XXX&to=XXX
