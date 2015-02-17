@@ -21,11 +21,12 @@ Sensor Markup Language (SenML) was designed by the IETF so that processors with 
 # User Guide
 ### Registering sensors:
 In order to register a sensor, users need to send a HTTP POST request with a JSON body as follows:
+```
     {
       "id": "Bike1/gps_alt", "descr": "GPS altitude of the bike",
       "schema": { "backend": "raw", "template": "Numerical" }
     }
-
+```
 Existing templates are:
 * Numerical
 * Boolean
