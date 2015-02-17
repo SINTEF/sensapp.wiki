@@ -33,3 +33,39 @@ Existing templates are:
 * String
 * Summed
 
+### Retrieve Sensor Description
+In order to retrieve a sensor description, users need send to the server a HTTP GET request to an URL formatted as below:
+* http://SERVER_URL/sensapp/registry/sensors/device_name
+
+Accordingly, the result of the following request: http://SERVER_URL/sensapp/registry/sensors/Bike1/gps_alt is a JSON describing the Bike1/gps_alt sensor.
+
+### Add metadata to registered sensors
+In order to add metadata to a registered sensor, users need to send a HTTP PUT request to an URL formatted as below:
+* http://SERVER_URL/sensapp/registry/sensors/device_name
+
+The body of this request should be formatted in JSON as follows:
+```
+{ "tags": { "owner": "X", "license": "LGPL" } }
+```
+
+### Create a composite sensor
+In SensApp, a sensor is only for one type of data. If one wants to logically group several data types, then she has to create a composite sensor, which is a group of sensors.
+In order to do so, send a HTTP POST request to: 
+* http://SERVER_URL/sensapp/registry/composite/sensors
+
+
+
+With a JSON body following this structure:
+```
+{
+  "id": "Bike1","descr": "A Bike",
+  "tags": { "owner": "X", "license": "LGPL" },
+  "sensors": [
+    "/registry/sensors/Bike1/gps_alt", "/registry/sensors/Bike1/gpsfix",
+    "/registry/sensors/Bike1/ground_speed"
+  ]
+}
+```
+In this JSON structure, the array called "sensors" contains the list of sensors that will form the composite.
+
+
