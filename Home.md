@@ -68,4 +68,30 @@ With a JSON body following this structure:
 ```
 In this JSON structure, the array called "sensors" contains the list of sensors that will form the composite.
 
+### Push data inside SensApp
+In order to push measurements into SensApp, users need to send a HTTP PUT request to the following URL:
+* http://SERVER_URL/sensapp/dispatch
+
+Sample measurements are available at the following address:
+* https://github.com/SINTEF-9012/sensapp/blob/master/net.modelbased.sensapp.data.samples/CyclingData/Bike1/data/Bike1_1hz_gps_alt.senml.json
+
+One can push data into the composite sensor by using a HTTP PUT request to the following URL:
+* http://SERVER_URL/sensapp/dispatch
+
+With a JSON body structured as follows:
+```
+{
+  "bn": " Tmrt_site1", "bt": 1361521838,
+  "e": [
+    {"n":"/T", "u": "count", "v": 17.94},
+    {"n":"/cloudiness", "u": "count", "v": 2 },
+    {"n":"/Tmrt", "u": "count", "v": 8.0 }
+  ]
+}
+```
+* bn: composite name
+* bt: basetime
+* n: sensor name
+* u: unit
+* v: value
 
